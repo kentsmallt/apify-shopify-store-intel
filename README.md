@@ -20,5 +20,157 @@ python3 -m src https://www.allbirds.com
 pytest -v
 ```
 
+<!-- growth-wave1-cro -->
+## Example Input & Output (Shopify Store & Pricing Intelligence)
+
+Use this Actor as a **Shopify store analyzer**, a **Shopify competitor price tracker**, a **Shopify app detector** (Klaviyo, Judge.me, Loox, Recharge...), a **Shopify theme detector**, or a **product catalog and stockout analyzer**.
+
+**Input**:
+
+```json
+{
+  "urls": ["https://www.allbirds.com", "https://www.gymshark.com"],
+  "maxProductsSample": 10,
+  "productLimit": 250
+}
+```
+
+**Run it from the REST API**:
+
+```bash
+curl -X POST "https://api.apify.com/v2/acts/0xnut6~apify-shopify-store-intel/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"urls": ["https://www.allbirds.com"]}'
+```
+
+**Example output row** (real run on `https://www.allbirds.com`; arrays shortened with `...`):
+
+```json
+{
+  "url": "https://www.allbirds.com",
+  "finalUrl": "https://www.allbirds.com",
+  "domain": "www.allbirds.com",
+  "status": "ok",
+  "httpStatus": 200,
+  "isShopify": true,
+  "charged": true,
+  "storeName": "Allbirds",
+  "myshopifyDomain": "weareallbirds.myshopify.com",
+  "currency": "USD",
+  "themeName": "[DNAM Theme July 2026]",
+  "detectedApps": [
+    "Attentive",
+    "Shop Pay",
+    "... 1 more"
+  ],
+  "collectionCountFetched": 50,
+  "collections": [
+    {
+      "title": "$109 Tree Dashers for Outlet Discount Code",
+      "handle": "109-tree-dashers-for-outlet-discount-code",
+      "productsCount": 0
+    },
+    {
+      "title": "30% Off Tree Runner Go & Tree Gliders",
+      "handle": "30-off-tree-runner-go-tree-gliders",
+      "productsCount": 107
+    },
+    "... 13 more"
+  ],
+  "productCountFetched": 250,
+  "priceStats": {
+    "minPrice": 14.0,
+    "medianPrice": 87.5,
+    "meanPrice": 86.76,
+    "maxPrice": 500.0,
+    "discountedVariantCount": 1560,
+    "avgDiscountPct": 30.66
+  },
+  "inventoryStats": {
+    "productsAnalyzed": 250,
+    "inStockProducts": 249,
+    "outOfStockProducts": 1,
+    "inStockProductRatio": 0.996,
+    "totalVariants": 2695,
+    "inStockVariants": 1617,
+    "inStockVariantRatio": 0.6
+  },
+  "topVendors": [
+    {
+      "name": "Allbirds",
+      "count": 250
+    }
+  ],
+  "topProductTypes": [
+    {
+      "name": "Shoes",
+      "count": 191
+    },
+    {
+      "name": "Apparel",
+      "count": 41
+    },
+    "... 3 more"
+  ],
+  "topTags": [
+    {
+      "name": "allbirds::complete => true",
+      "count": 213
+    },
+    {
+      "name": "shoes",
+      "count": 192
+    },
+    "... 13 more"
+  ],
+  "sampleProducts": [
+    {
+      "id": 7215691726928,
+      "title": "Men's Wool Cruiser - Soft Eucalyptus (Burnt Olive Sole)",
+      "handle": "mens-wool-cruiser-soft-eucalyptus-burnt-olive-sole",
+      "vendor": "Allbirds",
+      "productType": "Shoes",
+      "minPrice": 84.0,
+      "maxPrice": 84.0,
+      "avgDiscountPct": 30.0,
+      "inStock": true,
+      "variantCount": 13
+    },
+    {
+      "id": 7215641886800,
+      "title": "Women's Wool Cruiser Slip On - Shadow Blue (Natural White Sole)",
+      "handle": "womens-wool-cruiser-slip-on-shadow-blue-natural-white-sole",
+      "vendor": "Allbirds",
+      "productType": null,
+      "minPrice": 110.0,
+      "maxPrice": 110.0,
+      "avgDiscountPct": 0.0,
+      "inStock": true,
+      "variantCount": 13
+    },
+    "... 8 more"
+  ],
+  "error": null,
+  "extractedAt": "2026-12-24T18:30:51Z"
+}
+```
+
+**How to read the output**
+
+| Field | Meaning |
+|---|---|
+| `isShopify` | Whether the storefront looks like Shopify |
+| `storeName`, `myshopifyDomain`, `currency`, `themeName` | Store identity and theme |
+| `detectedApps[]` | Marketing, review, subscription and payment apps fingerprinted on the storefront |
+| `priceStats` | `minPrice`, `medianPrice`, `meanPrice`, `maxPrice`, `discountedVariantCount`, `avgDiscountPct` |
+| `inventoryStats` | In-stock vs out-of-stock products and variants, with ratios |
+| `topVendors`, `topProductTypes`, `topTags`, `collections` | Catalog taxonomy |
+| `sampleProducts[]` | Product sample with price range, discount and stock flag |
+| `charged` | `false` for unreachable, invalid or rate-limited stores, which are not billed |
+
+**Related tools**
+- Competitor positioning and pricing battlecards from landing pages: [RivalBrief (free web app)](https://kentsmallt.github.io/rivalbrief/)
+- Tech stack, pricing page and contact links for any website: [Website Tech & Contact Extractor](https://apify.com/0xnut6/apify-website-tech-contact-extractor)
+
 ## License
 MIT
