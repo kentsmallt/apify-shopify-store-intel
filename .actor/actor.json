@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "shopify-store-intel",
+  "title": "Shopify Store & Product Pricing Intelligence Extractor",
+  "description": "Zero-browser e-commerce & GTM intelligence utility: extract Shopify store metadata, currency, product catalog stats (min/median/max price, avg discount %), in-stock vs out-of-stock ratio, top vendors/types/tags, detected Shopify theme & apps (Klaviyo, Judge.me, Loox, Recharge, Yotpo, Gorgias, Privy, Smile.io, Okendo, Triple Whale), and sample products. 256MB, Pay-Per-Event ($1.00 / 1,000 stores).",
+  "version": "1.0",
+  "meta": {
+    "templateId": "python-start"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 512
+}

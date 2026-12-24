@@ -1,0 +1,7 @@
+{
+  "extract-store": {
+    "eventTitle": "Completed Shopify Store Intelligence Extraction",
+    "eventDescription": "Charged only when a storefront URL responds and produces a structured Shopify intelligence record. Unreachable or rate-limited failures are $0.",
+    "eventPriceUsd": 0.001
+  }
+}

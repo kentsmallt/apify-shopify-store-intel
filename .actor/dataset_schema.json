@@ -1,0 +1,120 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "url": {
+        "type": "string"
+      },
+      "finalUrl": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "domain": {
+        "type": "string"
+      },
+      "status": {
+        "type": "string"
+      },
+      "isShopify": {
+        "type": "boolean"
+      },
+      "charged": {
+        "type": "boolean"
+      },
+      "storeName": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "currency": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "themeName": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "detectedApps": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "productCountFetched": {
+        "type": "integer"
+      },
+      "collectionCountFetched": {
+        "type": "integer"
+      },
+      "priceStats": {
+        "type": "object"
+      },
+      "inventoryStats": {
+        "type": "object"
+      },
+      "topVendors": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "topProductTypes": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "topTags": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "sampleProducts": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "error": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "extractedAt": {
+        "type": "string"
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "domain",
+          "status",
+          "isShopify",
+          "storeName",
+          "currency",
+          "productCountFetched",
+          "themeName",
+          "detectedApps",
+          "priceStats",
+          "inventoryStats"
+        ]
+      },
+      "display": {
+        "component": "table"
+      }
+    }
+  }
+}

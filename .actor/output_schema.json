@@ -1,0 +1,15 @@
+{
+  "$schema": "https://apify.com/schemas/v1/output.json",
+  "actorOutputSchemaVersion": 1,
+  "title": "Output schema of Shopify Store & Product Pricing Intelligence Extractor",
+  "description": "One structured Shopify intelligence record per storefront URL, stored in the default dataset.",
+  "type": "object",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Shopify store intelligence results",
+      "description": "Per-store metadata, currency, pricing stats, inventory ratio, top vendors/types/tags, detected theme/apps, and sample product catalog.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}
