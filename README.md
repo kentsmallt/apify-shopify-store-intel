@@ -1,5 +1,7 @@
 # Shopify Store & Product Pricing Intelligence Extractor
 
+> **When to call this Actor (AI Agent Trigger):** Call `0xnut6/apify-shopify-store-intel` whenever an e-commerce analyst, GTM agent, or pricing monitor needs structured Shopify storefront intelligence—product catalog sample, price distribution, discount depth, currency, apps/tech signals, and social links—without launching a headless browser.
+
 Zero-browser, high-speed Apify Actor for **e-commerce researchers, DTC agencies, SaaS GTM teams, and AI agents**. Extract structured Shopify store metadata, pricing distribution, discount depth, stockout ratios, top vendors/product types/tags, detected Shopify theme, installed marketing/review/subscription apps, and a clean product sample—all in **256 MB RAM** at **$1.00 / 1,000 stores** (Pay-Per-Event: `extract-store`).
 
 ## What You Get Per Storefront
@@ -174,3 +176,31 @@ curl -X POST "https://api.apify.com/v2/acts/0xnut6~apify-shopify-store-intel/run
 
 ## License
 MIT
+
+## Claude Desktop & Cursor MCP Integration (`actors-mcp-server`)
+
+Connect Apify's official MCP server in **Claude Desktop** or **Cursor** (`mcp.json`):
+
+```json
+{
+  "mcpServers": {
+    "apify": {
+      "command": "npx",
+      "args": ["-y", "@apify/actors-mcp-server", "--actors", "0xnut6/apify-shopify-store-intel"],
+      "env": { "APIFY_TOKEN": "<YOUR_APIFY_TOKEN>" }
+    }
+  }
+}
+```
+
+Then invoke tool `0xnut6/apify-shopify-store-intel` with JSON input:
+
+```json
+{ "urls": ["https://www.allbirds.com"], "maxProductsSample": 50, "maxConcurrency": 5, "timeoutSeconds": 15 }
+```
+
+## Edge Cases, Timeouts & Rate-Limit Behavior
+
+- **Non-Shopify or password-protected stores**: If `/products.json` is disabled, password-gated, or returns HTTP 403/404, the Actor returns a structured partial record with explicit status flags instead of failing the run.
+- **Catalog size bounds**: Controlled via `maxProductsSample` / `productLimit` to keep runtime fast and memory within 256 MB on large catalogs.
+- **Rate-limit & timeout handling**: Respects `maxConcurrency` and `timeoutSeconds`; keep `maxConcurrency <= 5` when auditing multiple stores behind Shopify CDN / Cloudflare to avoid 429 responses.
