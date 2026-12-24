@@ -13,6 +13,8 @@ from urllib.parse import urlparse
 import httpx
 from bs4 import BeautifulSoup
 
+from src.ssrf_guard import ResolverFn, SSRFError, assert_safe_url, is_public_ip, safe_request
+
 USER_AGENT = (
     "Mozilla/5.0 (compatible; ShopifyStoreIntelBot/1.0; "
     "+https://github.com/kentsmallt/apify-shopify-store-intel)"
@@ -46,6 +48,8 @@ def normalize_store_url(raw_url: str) -> str:
     """Normalize a storefront URL or domain into a clean https:// base origin."""
     s = (raw_url or "").strip()
     if not s:
+        return ""
+    if "://" in s and not re.match(r"^https?://", s, flags=re.IGNORECASE):
         return ""
     if not re.match(r"^https?://", s, flags=re.IGNORECASE):
         s = "https://" + s
@@ -235,9 +239,14 @@ def analyze_products(
     }
 
 
-async def _fetch_json_safe(client: httpx.AsyncClient, url: str) -> dict[str, Any] | None:
+async def _fetch_json_safe(
+    client: httpx.AsyncClient,
+    url: str,
+    *,
+    resolver: ResolverFn | None = None,
+) -> dict[str, Any] | None:
     try:
-        resp = await client.get(url)
+        resp = await safe_request(client, "GET", url, resolver=resolver)
         if resp.status_code == 200 and "json" in (resp.headers.get("content-type") or "").lower():
             data = resp.json()
             return data if isinstance(data, dict) else None
@@ -252,6 +261,7 @@ async def extract_store(
     *,
     product_limit: int = 250,
     max_products_sample: int = 10,
+    resolver: ResolverFn | None = None,
 ) -> dict[str, Any]:
     """Extract Shopify intelligence for a single storefront URL."""
     now_iso = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -271,7 +281,7 @@ async def extract_store(
         }
 
     try:
-        home_resp = await client.get(base_url)
+        home_resp = await safe_request(client, "GET", base_url, resolver=resolver)
     except Exception as exc:
         return {
             "url": raw_url,
@@ -317,9 +327,9 @@ async def extract_store(
 
     # Concurrently probe public Shopify JSON endpoints
     prod_json, coll_json, meta_json = await asyncio.gather(
-        _fetch_json_safe(client, f"{final_origin}/products.json?limit={int(product_limit)}"),
-        _fetch_json_safe(client, f"{final_origin}/collections.json?limit=50"),
-        _fetch_json_safe(client, f"{final_origin}/meta.json"),
+        _fetch_json_safe(client, f"{final_origin}/products.json?limit={int(product_limit)}", resolver=resolver),
+        _fetch_json_safe(client, f"{final_origin}/collections.json?limit=50", resolver=resolver),
+        _fetch_json_safe(client, f"{final_origin}/meta.json", resolver=resolver),
     )
 
     products = prod_json.get("products", []) if isinstance(prod_json, dict) else []
@@ -363,13 +373,14 @@ async def extract_batch(
     max_products_sample: int = 10,
     max_concurrency: int = 5,
     timeout_seconds: float = 12.0,
+    resolver: ResolverFn | None = None,
 ) -> list[dict[str, Any]]:
     """Concurrently extract Shopify intelligence across a batch of storefront URLs."""
     sem = asyncio.Semaphore(max(1, int(max_concurrency)))
     timeout = httpx.Timeout(timeout_seconds, connect=min(timeout_seconds, 8.0))
     headers = {"User-Agent": USER_AGENT, "Accept": "text/html,application/json;q=0.9,*/*;q=0.8"}
 
-    async with httpx.AsyncClient(headers=headers, timeout=timeout, follow_redirects=True) as client:
+    async with httpx.AsyncClient(headers=headers, timeout=timeout, follow_redirects=False) as client:
         async def _worker(u: str) -> dict[str, Any]:
             async with sem:
                 return await extract_store(
@@ -377,6 +388,7 @@ async def extract_batch(
                     client,
                     product_limit=product_limit,
                     max_products_sample=max_products_sample,
+                    resolver=resolver,
                 )
 
         return list(await asyncio.gather(*(_worker(u) for u in urls)))
