@@ -14,6 +14,8 @@ Zero-browser, high-speed Apify Actor for **e-commerce researchers, DTC agencies,
 ## Pay-Per-Event Pricing
 - **Event**: `extract-store` — **$0.001 / store ($1.00 per 1,000 stores)**
 - Unreachable, invalid, or HTTP 429/503 rate-limited stores are **never charged ($0)**.
+- **Up to 250× Cheaper Than Browser Scrapers**: Zero start fee and **$0.001/store** vs. typical Shopify browser actors charging **$0.25 start + $0.03/result** (5,000 stores on Apify's $5 free credit).
+- **Direct MCP Endpoint (Streamable HTTP)**: `https://mcp.apify.com?tools=0xnut6/apify-shopify-store-intel`
 
 ## Quick Start (Local)
 ```bash
