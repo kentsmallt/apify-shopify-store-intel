@@ -1,4 +1,4 @@
-# Shopify Store Pricing, Catalog & App Stack Intel ($1 / 1K)
+# Shopify Scraper — Products, Prices, Discounts, Inventory & App Stack ($1 / 1K)
 
 Extract structured Shopify storefront intelligence — product pricing distribution, discount depth, stockout ratios, theme name, and installed e-commerce apps — at **$0.001 per store ($1.00 per 1,000 stores)** with **zero headless browser, zero proxies, and $0 charged on failed or rate-limited stores**.
 
@@ -14,7 +14,7 @@ Compared to $79–$250/month e-commerce competitor spy SaaS subscriptions, this 
   ```
 - **Apify Store Page:** [apify.com/0xnut6/apify-shopify-store-intel](https://apify.com/0xnut6/apify-shopify-store-intel)
 - **Pay-Per-Event Pricing:** **$0.0010 / `extract-store` ($1.00 / 1,000 stores)** (Apify's $5/mo free tier covers 5,000–10,000 calls at $0 out of pocket; $0 charged on failed inputs).
-- **1-Click Free n8n Workflow Template:** [kentsmallt.github.io/apify-n8n-templates](https://kentsmallt.github.io/apify-n8n-templates/) (`04-shopify-store-intel.json`).
+- **1-Click Free n8n Workflow Template:** [kentsmallt.github.io/apify-n8n-templates](https://kentsmallt.github.io/apify-n8n-templates/) (`02-shopify-store-intel-n8n.json`).
 - **Quick JSON Input Example:**
   ```json
   {
@@ -195,9 +195,15 @@ Running a DTC brand or CRO agency? Pair this Actor with our offline [E-Commerce 
 
 ---
 
+## Want a Complete Shopify Profit & 3-Competitor Pricing Audit in 48 Hours?
+
+Skip setup and get a human-verified deliverable: **[MarginLumen Shopify True Net Margin + 3-Competitor Pricing Snapshot ($149 USD, 48h turnaround)](https://marginlumen.com/services/)** — SKU-level true net margin model, 3-competitor price & promo CSV benchmark, and prioritized profit-leak fixes. Need an automated n8n price monitor wired up? **[Fixed-price n8n Setup ($79 USD, 24h)](https://marginlumen.com/services/)**.
+
+---
+
 ## Built by Kent (@0xnut6) — Official Links & Trust Verification
 
-- **Flagship AI-Agent & Merchant Platform:** [marginlumen.com](https://marginlumen.com/) ([llms.txt](https://marginlumen.com/llms.txt) · [agent.json](https://marginlumen.com/.well-known/agent.json) · [openapi.json](https://marginlumen.com/openapi.json))
+- **Flagship AI-Agent & Merchant Platform:** [marginlumen.com](https://marginlumen.com/) · [Fixed-Price Services ($79/$99/$149)](https://marginlumen.com/services/) ([llms.txt](https://marginlumen.com/llms.txt) · [agent.json](https://marginlumen.com/.well-known/agent.json) · [openapi.json](https://marginlumen.com/openapi.json))
 - **All 5 Public Apify Actors:** [apify.com/0xnut6](https://apify.com/0xnut6) · **Free n8n Templates:** [kentsmallt.github.io/apify-n8n-templates](https://kentsmallt.github.io/apify-n8n-templates/)
 - **Related One-Time Pro Kits on Gumroad:** [ShopSpy Shopify Inspector Pro ($19 Lifetime)](https://nutty230.gumroad.com/l/shopspy-shopify-pro) · [E-Commerce Profit & CRO Kit ($19)](https://nutty230.gumroad.com/l/ecommerce-profit-cro-kit) · [All kits at nutty230.gumroad.com](https://nutty230.gumroad.com/)
 - **Verify Builder Identity:** [GitHub `kentsmallt`](https://github.com/kentsmallt) · [X `@0xnut6`](https://x.com/0xnut6) (Ex-Acer mobile firmware R&D engineer)
