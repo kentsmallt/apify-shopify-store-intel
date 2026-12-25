@@ -195,9 +195,9 @@ Running a DTC brand or CRO agency? Pair this Actor with our offline [E-Commerce 
 
 ---
 
-## Want a Complete Shopify Profit & 3-Competitor Pricing Audit in 48 Hours?
+## Need Done-For-You 24h–48h Delivery?
 
-Skip setup and get a human-verified deliverable: **[MarginLumen Shopify True Net Margin + 3-Competitor Pricing Snapshot ($149 USD, 48h turnaround)](https://marginlumen.com/services/)** — SKU-level true net margin model, 3-competitor price & promo CSV benchmark, and prioritized profit-leak fixes. Need an automated n8n price monitor wired up? **[Fixed-price n8n Setup ($79 USD, 24h)](https://marginlumen.com/services/)**.
+Skip setup and get a human-verified deliverable: **[MarginLumen Shopify True Net Margin + 3-Competitor Pricing Snapshot ($149 USD, 48h turnaround)](https://marginlumen.com/services/#shopify-margin)** — SKU-level true net margin model, 3-competitor price & promo CSV benchmark, and prioritized profit-leak fixes. Need an automated n8n price monitor wired up? **[Fixed-price n8n Setup ($79 USD, 24h)](https://marginlumen.com/services/#n8n)**.
 
 ---
 

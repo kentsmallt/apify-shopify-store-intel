@@ -17,17 +17,17 @@
       ]
     },
     "maxProductsSample": {
-      "title": "Sample products to return per store",
+      "title": "Output sample products per store (dataset preview)",
       "type": "integer",
-      "description": "Maximum number of sample product records included in each output item (1\u201350).",
+      "description": "Maximum number of sample product records returned in each output JSON item (1–50). Controls output payload size only; does not cap productLimit stats.",
       "default": 10,
       "minimum": 1,
       "maximum": 50
     },
     "productLimit": {
-      "title": "Products to fetch from /products.json",
+      "title": "Catalog fetch size from /products.json (stats basis)",
       "type": "integer",
-      "description": "Number of products fetched from /products.json for pricing & inventory statistics (10\u2013250).",
+      "description": "Number of products fetched from /products.json to compute pricing, discount, and inventory statistics (10–250). Distinct from maxProductsSample.",
       "default": 250,
       "minimum": 10,
       "maximum": 250
