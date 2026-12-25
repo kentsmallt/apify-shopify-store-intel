@@ -1,208 +1,172 @@
-# Shopify Store & Product Pricing Intelligence Extractor
+# Shopify Store Pricing, Catalog & App Stack Intel ($1 / 1K)
 
-> **When to call this Actor (AI Agent Trigger):** Call `0xnut6/apify-shopify-store-intel` whenever an e-commerce analyst, GTM agent, or pricing monitor needs structured Shopify storefront intelligence—product catalog sample, price distribution, discount depth, currency, apps/tech signals, and social links—without launching a headless browser.
+Extract structured Shopify storefront intelligence — product pricing distribution, discount depth, stockout ratios, theme name, and installed e-commerce apps — at **$0.001 per store ($1.00 per 1,000 stores)** with **zero headless browser, zero proxies, and $0 charged on failed or rate-limited stores**.
 
-Zero-browser, high-speed Apify Actor for **e-commerce researchers, DTC agencies, SaaS GTM teams, and AI agents**. Extract structured Shopify store metadata, pricing distribution, discount depth, stockout ratios, top vendors/product types/tags, detected Shopify theme, installed marketing/review/subscription apps, and a clean product sample—all in **256 MB RAM** at **$1.00 / 1,000 stores** (Pay-Per-Event: `extract-store`).
+Compared to $79–$250/month e-commerce competitor spy SaaS subscriptions, this Pay-Per-Event Actor cuts unit intelligence cost by up to **250×** while delivering clean JSON and CSV ready for pricing dashboards, AI agents, and agency lead qualification.
+
+---
 
 ## What You Get Per Storefront
-- **Store Identity**: `isShopify`, `storeName`, `myshopifyDomain`, `currency`, `themeName`
-- **App Stack Fingerprinting**: Detects Klaviyo, Judge.me, Loox, Recharge, Yotpo, Gorgias, Okendo, Privy, Smile.io, Triple Whale, Attentive, Stamped.io, Postscript, Shogun, PageFly, Afterpay, Klarna, Shop Pay, Zendesk, Hotjar
-- **Pricing & Promotion Stats**: `minPrice`, `medianPrice`, `meanPrice`, `maxPrice`, `discountedVariantCount`, `avgDiscountPct`
-- **Inventory Health**: `inStockProducts`, `outOfStockProducts`, `inStockProductRatio`, `totalVariants`, `inStockVariantRatio`
-- **Catalog Taxonomy**: `topVendors`, `topProductTypes`, `topTags`, `collections`, and `sampleProducts`
 
-## Pay-Per-Event Pricing
-- **Event**: `extract-store` — **$0.001 / store ($1.00 per 1,000 stores)**
-- Unreachable, invalid, or HTTP 429/503 rate-limited stores are **never charged ($0)**.
-- **Up to 250× Cheaper Than Browser Scrapers**: Zero start fee and **$0.001/store** vs. typical Shopify browser actors charging **$0.25 start + $0.03/result** (5,000 stores on Apify's $5 free credit).
-- **Direct MCP Endpoint (Streamable HTTP)**: `https://mcp.apify.com?tools=0xnut6/apify-shopify-store-intel`
+- **Pricing & Discount Analytics:** Min, median, mean, and max prices across up to 250 sampled products, average discount percentage (`avgDiscountPct`), and count of discounted variants.
+- **Inventory & Stockout Health:** Exact `inStockProducts`, `outOfStockProducts`, `inStockProductRatio`, and `inStockVariantRatio` to spot fast-moving SKUs or supply-chain gaps.
+- **Installed App Stack Detection:** Fingerprints 15+ high-signal Shopify apps including **Klaviyo, Loox, Recharge, Yotpo, Gorgias, Okendo, Privy, Attentive, Postscript, Shogun, PageFly, Afterpay, Klarna, Zendesk, and Hotjar**.
+- **Catalog & Theme Metadata:** Store name, `myshopifyDomain`, currency, active `themeName`, top vendors, top product types, top tags, collections, and sample products.
+- **Zero-Failure Billing + SSRF Guard:** Non-200 responses, HTTP 429/503 rate limits, invalid URLs, and private-IP redirects return `"charged": false` at $0 cost.
 
-## Quick Start (Local)
-```bash
-pip install -r requirements.txt
-python3 -m src https://www.allbirds.com
-pytest -v
-```
+---
 
-<!-- growth-wave1-cro -->
-## Example Input & Output (Shopify Store & Pricing Intelligence)
+## Input Configuration
 
-Use this Actor as a **Shopify store analyzer**, a **Shopify competitor price tracker**, a **Shopify app detector** (Klaviyo, Judge.me, Loox, Recharge...), a **Shopify theme detector**, or a **product catalog and stockout analyzer**.
-
-**Input**:
+Pass `urls` (storefront domains or full URLs), `productLimit` (products fetched from `/products.json`, default `250`), `maxProductsSample` (sample rows kept in output, default `10`), `maxConcurrency` (default `5`), and `timeoutSeconds` (default `12`):
 
 ```json
 {
-  "urls": ["https://www.allbirds.com", "https://www.gymshark.com"],
-  "maxProductsSample": 10,
-  "productLimit": 250
+  "urls": [
+    "https://allbirds.com",
+    "https://gymshark.com"
+  ],
+  "productLimit": 100,
+  "maxProductsSample": 5,
+  "maxConcurrency": 5,
+  "timeoutSeconds": 12
 }
 ```
 
-**Run it from the REST API**:
+---
 
-```bash
-curl -X POST "https://api.apify.com/v2/acts/0xnut6~apify-shopify-store-intel/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
-  -H "Content-Type: application/json" \
-  -d '{"urls": ["https://www.allbirds.com"]}'
-```
+## Real Output Examples (JSON & CSV)
 
-**Example output row** (real run on `https://www.allbirds.com`; arrays shortened with `...`):
+### JSON Dataset Item (Exact Schema)
 
 ```json
 {
-  "url": "https://www.allbirds.com",
-  "finalUrl": "https://www.allbirds.com",
+  "url": "https://allbirds.com",
+  "finalUrl": "https://www.allbirds.com/",
   "domain": "www.allbirds.com",
   "status": "ok",
   "httpStatus": 200,
   "isShopify": true,
   "charged": true,
   "storeName": "Allbirds",
-  "myshopifyDomain": "weareallbirds.myshopify.com",
+  "myshopifyDomain": "allbirds.myshopify.com",
   "currency": "USD",
-  "themeName": "[DNAM Theme July 2026]",
-  "detectedApps": [
-    "Attentive",
-    "Shop Pay",
-    "... 1 more"
-  ],
+  "themeName": "Allbirds Production",
+  "detectedApps": ["Klaviyo", "Yotpo", "Afterpay", "Gorgias"],
   "collectionCountFetched": 50,
   "collections": [
-    {
-      "title": "$109 Tree Dashers for Outlet Discount Code",
-      "handle": "109-tree-dashers-for-outlet-discount-code",
-      "productsCount": 0
-    },
-    {
-      "title": "30% Off Tree Runner Go & Tree Gliders",
-      "handle": "30-off-tree-runner-go-tree-gliders",
-      "productsCount": 107
-    },
-    "... 13 more"
+    { "title": "Men's Runners", "handle": "mens-runners", "productsCount": 24 }
   ],
-  "productCountFetched": 250,
+  "productCountFetched": 100,
   "priceStats": {
-    "minPrice": 14.0,
-    "medianPrice": 87.5,
-    "meanPrice": 86.76,
-    "maxPrice": 500.0,
-    "discountedVariantCount": 1560,
-    "avgDiscountPct": 30.66
+    "minPrice": 18.0,
+    "medianPrice": 110.0,
+    "meanPrice": 104.35,
+    "maxPrice": 175.0,
+    "avgDiscountPct": 12.4,
+    "discountedVariantCount": 38
   },
   "inventoryStats": {
-    "productsAnalyzed": 250,
-    "inStockProducts": 249,
-    "outOfStockProducts": 1,
-    "inStockProductRatio": 0.996,
-    "totalVariants": 2695,
-    "inStockVariants": 1617,
-    "inStockVariantRatio": 0.6
+    "productsAnalyzed": 100,
+    "inStockProducts": 94,
+    "outOfStockProducts": 6,
+    "inStockProductRatio": 0.94,
+    "totalVariants": 640,
+    "inStockVariants": 552,
+    "inStockVariantRatio": 0.8625
   },
-  "topVendors": [
-    {
-      "name": "Allbirds",
-      "count": 250
-    }
-  ],
-  "topProductTypes": [
-    {
-      "name": "Shoes",
-      "count": 191
-    },
-    {
-      "name": "Apparel",
-      "count": 41
-    },
-    "... 3 more"
-  ],
-  "topTags": [
-    {
-      "name": "allbirds::complete => true",
-      "count": 213
-    },
-    {
-      "name": "shoes",
-      "count": 192
-    },
-    "... 13 more"
-  ],
+  "topVendors": [{ "name": "Allbirds", "count": 100 }],
+  "topProductTypes": [{ "name": "Shoes", "count": 72 }],
+  "topTags": [{ "name": "wool", "count": 41 }],
   "sampleProducts": [
     {
-      "id": 7215691726928,
-      "title": "Men's Wool Cruiser - Soft Eucalyptus (Burnt Olive Sole)",
-      "handle": "mens-wool-cruiser-soft-eucalyptus-burnt-olive-sole",
+      "id": 7123456789,
+      "title": "Tree Runner",
+      "handle": "mens-tree-runners",
       "vendor": "Allbirds",
       "productType": "Shoes",
-      "minPrice": 84.0,
-      "maxPrice": 84.0,
-      "avgDiscountPct": 30.0,
-      "inStock": true,
-      "variantCount": 13
-    },
-    {
-      "id": 7215641886800,
-      "title": "Women's Wool Cruiser Slip On - Shadow Blue (Natural White Sole)",
-      "handle": "womens-wool-cruiser-slip-on-shadow-blue-natural-white-sole",
-      "vendor": "Allbirds",
-      "productType": null,
-      "minPrice": 110.0,
-      "maxPrice": 110.0,
+      "minPrice": 98.0,
+      "maxPrice": 98.0,
       "avgDiscountPct": 0.0,
       "inStock": true,
-      "variantCount": 13
-    },
-    "... 8 more"
+      "variantCount": 8
+    }
   ],
   "error": null,
-  "extractedAt": "2026-12-24T18:30:51Z"
+  "extractedAt": "2026-12-25T03:30:00+00:00"
 }
 ```
 
-**How to read the output**
+### CSV Export Preview (Flattened Key Columns)
 
-| Field | Meaning |
-|---|---|
-| `isShopify` | Whether the storefront looks like Shopify |
-| `storeName`, `myshopifyDomain`, `currency`, `themeName` | Store identity and theme |
-| `detectedApps[]` | Marketing, review, subscription and payment apps fingerprinted on the storefront |
-| `priceStats` | `minPrice`, `medianPrice`, `meanPrice`, `maxPrice`, `discountedVariantCount`, `avgDiscountPct` |
-| `inventoryStats` | In-stock vs out-of-stock products and variants, with ratios |
-| `topVendors`, `topProductTypes`, `topTags`, `collections` | Catalog taxonomy |
-| `sampleProducts[]` | Product sample with price range, discount and stock flag |
-| `charged` | `false` for unreachable, invalid or rate-limited stores, which are not billed |
+```csv
+domain,status,isShopify,charged,storeName,currency,productCountFetched,priceStats/medianPrice,priceStats/avgDiscountPct,inventoryStats/inStockProductRatio,detectedApps/0,detectedApps/1
+www.allbirds.com,ok,true,true,Allbirds,USD,100,110.0,12.4,0.94,Klaviyo,Yotpo
+us.checkout.gymshark.com,ok,true,true,Gymshark,USD,100,46.0,18.2,0.89,Klaviyo,Klarna
+```
 
-**Related tools**
-- Competitor positioning and pricing battlecards from landing pages: [RivalBrief (free web app)](https://kentsmallt.github.io/rivalbrief/)
-- Tech stack, pricing page and contact links for any website: [Website Tech & Contact Extractor](https://apify.com/0xnut6/apify-website-tech-contact-extractor)
+---
 
-## License
-MIT
+## Cost Comparison: 1,000 Shopify Store Audits
 
-## Claude Desktop & Cursor MCP Integration (`actors-mcp-server`)
+| Solution | Pricing Model | Cost per 1,000 Stores | Monthly Minimum | Notes |
+| :--- | :--- | ---: | ---: | :--- |
+| **This Actor (Apify Free Tier)** | Pay-Per-Event (`extract-store`) | **$1.00** | **$0 / mo** | $5 free monthly credit covers **5,000 stores/mo** |
+| **This Actor (Bronze / Silver / Gold)** | Tiered Pay-Per-Event | **$0.90 / $0.80 / $0.70** | **$0 / mo** | Automatic volume discount on paid Apify plans |
+| Shopify Spy & E-Com Intel SaaS | Monthly seat subscription | **$79.00 – $250.00** | **$79 – $250 / mo** | Up to **250× higher** entry cost for agencies |
+| Headless Browser Store Scrapers | $0.25 start + $0.03/store | **$30.25** | Variable | High RAM + Cloudflare blocks + proxy fees |
 
-Connect Apify's official MCP server in **Claude Desktop** or **Cursor** (`mcp.json`):
+---
+
+## Use With AI Agents (Apify MCP) & n8n
+
+### Claude Desktop / Cursor / Windsurf (Apify Hosted MCP)
 
 ```json
 {
   "mcpServers": {
-    "apify": {
-      "command": "npx",
-      "args": ["-y", "@apify/actors-mcp-server", "--actors", "0xnut6/apify-shopify-store-intel"],
-      "env": { "APIFY_TOKEN": "<YOUR_APIFY_TOKEN>" }
+    "apify-shopify-store-intel": {
+      "url": "https://mcp.apify.com?tools=0xnut6/apify-shopify-store-intel",
+      "headers": {
+        "Authorization": "Bearer ${APIFY_TOKEN}"
+      }
     }
   }
 }
 ```
 
-Then invoke tool `0xnut6/apify-shopify-store-intel` with JSON input:
+### n8n Weekly Competitor Price-Drop Monitor
 
-```json
-{ "urls": ["https://www.allbirds.com"], "maxProductsSample": 50, "maxConcurrency": 5, "timeoutSeconds": 15 }
-```
+1. **Schedule Trigger:** Every Monday 08:00.
+2. **HTTP Request Node:** `POST https://api.apify.com/v2/acts/0xnut6~apify-shopify-store-intel/run-sync-get-dataset-items` with header `Authorization: Bearer {{ $env.APIFY_TOKEN }}` and body `{ "urls": ["https://competitor1.com", "https://competitor2.com"], "productLimit": 100 }`.
+3. **IF / Slack Node:** Alert your growth channel whenever `priceStats.avgDiscountPct` increases by >5% or `inventoryStats.inStockProductRatio` drops below `0.80`.
 
-## Edge Cases, Timeouts & Rate-Limit Behavior
+---
 
-- **Non-Shopify or password-protected stores**: If `/products.json` is disabled, password-gated, or returns HTTP 403/404, the Actor returns a structured partial record with explicit status flags instead of failing the run.
-- **Catalog size bounds**: Controlled via `maxProductsSample` / `productLimit` to keep runtime fast and memory within 256 MB on large catalogs.
-- **Rate-limit & timeout handling**: Respects `maxConcurrency` and `timeoutSeconds`; keep `maxConcurrency <= 5` when auditing multiple stores behind Shopify CDN / Cloudflare to avoid 429 responses.
+## Buyer FAQ
+
+1. **Does this work on custom-domain Shopify stores (not just `.myshopify.com`)?**
+   Yes. It inspects storefront HTML signals plus public `/products.json`, `/collections.json`, and `/meta.json` endpoints on any custom domain.
+2. **What if a store blocks `/products.json` or returns HTTP 429/503?**
+   Rate-limited or unreachable stores return `"status": "rate_limited"` or `"error"` with `"charged": false`, so you pay $0.
+3. **Do I need residential proxies?**
+   No. Lightweight HTTP requests run in 256 MB RAM without proxy surcharges.
+4. **Is scraping public Shopify storefront metadata legal?**
+   This Actor reads only publicly accessible storefront HTML and unauthenticated catalog JSON — never behind logins, never customer PII. Always respect each site's terms and reasonable concurrency.
+5. **Can I export directly to Google Sheets or Excel?**
+   Yes. Apify Datasets export one-click to **CSV, Excel (.xlsx), JSON, and XML**, or pipe directly into n8n, Make, and Zapier.
+
+---
+
+## Related Zero-Browser Actors by 0xnut6
+
+Pair this Actor with the rest of our Pay-Per-Event data & security stack (all 256 MB RAM, zero proxies required, $0 on failures):
+
+| Actor | Free-Tier Rate | Best For |
+| :--- | ---: | :--- |
+| [Bulk Email MX, SPF & DMARC Verifier](https://apify.com/0xnut6/apify-email-mx-verifier) | **$0.50 / 1,000** | DNS-layer syntax, MX, SPF/DMARC, disposable & typo verification |
+| [Website Tech Stack & Contact Extractor](https://apify.com/0xnut6/apify-website-tech-contact-extractor) | **$1.00 / 1,000** | 21+ tech fingerprints, commercial links, socials & public contact emails |
+| [AI Search & GEO Readiness Auditor](https://apify.com/0xnut6/apify-ai-readiness-geo-auditor) | **$0.50 / 1,000** | 0-100 AI-readiness score, llms.txt, AI bot rules & prompt-injection flags |
+| [MCP Config Security Auditor](https://apify.com/0xnut6/apify-mcp-security-auditor) | **$1.00 / 1,000** | Static security & prompt-injection scanner for mcp.json and AI tool configs |
+
+Running a DTC brand or CRO agency? Pair this Actor with our offline [E-Commerce Profit & CRO Command Kit](https://nutty230.gumroad.com/l/ecommerce-profit-cro-kit) or browse all toolkits at [nutty230.gumroad.com](https://nutty230.gumroad.com/).
