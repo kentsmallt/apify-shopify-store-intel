@@ -6,6 +6,25 @@ Compared to $79–$250/month e-commerce competitor spy SaaS subscriptions, this 
 
 ---
 
+## For AI Agents & MCP Clients
+
+- **Hosted MCP Endpoint (Claude, Cursor, Windsurf, LangChain, n8n):**
+  ```text
+  https://mcp.apify.com?tools=0xnut6/apify-shopify-store-intel
+  ```
+- **Apify Store Page:** [apify.com/0xnut6/apify-shopify-store-intel](https://apify.com/0xnut6/apify-shopify-store-intel)
+- **Pay-Per-Event Pricing:** **$0.0010 / `extract-store` ($1.00 / 1,000 stores)** (Apify's $5/mo free tier covers 5,000–10,000 calls at $0 out of pocket; $0 charged on failed inputs).
+- **1-Click Free n8n Workflow Template:** [kentsmallt.github.io/apify-n8n-templates](https://kentsmallt.github.io/apify-n8n-templates/) (`04-shopify-store-intel.json`).
+- **Quick JSON Input Example:**
+  ```json
+  {
+  "storeUrls": ["https://gymshark.com"]
+}
+  ```
+
+---
+
+
 ## What You Get Per Storefront
 
 - **Pricing & Discount Analytics:** Min, median, mean, and max prices across up to 250 sampled products, average discount percentage (`avgDiscountPct`), and count of discounted variants.
@@ -173,3 +192,12 @@ Running a DTC brand or CRO agency? Pair this Actor with our offline [E-Commerce 
 
 ---
 **Built by Kent (@0xnut6)** · Run this Actor: [apify.com/0xnut6/apify-shopify-store-intel](https://apify.com/0xnut6/apify-shopify-store-intel?utm_source=github&utm_medium=readme) · Free ready-to-import n8n workflow for this Actor: [`workflows/02-shopify-store-intel-n8n.json`](https://github.com/kentsmallt/apify-n8n-templates/blob/main/workflows/02-shopify-store-intel-n8n.json) · [GitHub `kentsmallt`](https://github.com/kentsmallt) · [X `@0xnut6`](https://x.com/0xnut6)
+
+---
+
+## Built by Kent (@0xnut6) — Official Links & Trust Verification
+
+- **Flagship AI-Agent & Merchant Platform:** [marginlumen.com](https://marginlumen.com/) ([llms.txt](https://marginlumen.com/llms.txt) · [agent.json](https://marginlumen.com/.well-known/agent.json) · [openapi.json](https://marginlumen.com/openapi.json))
+- **All 5 Public Apify Actors:** [apify.com/0xnut6](https://apify.com/0xnut6) · **Free n8n Templates:** [kentsmallt.github.io/apify-n8n-templates](https://kentsmallt.github.io/apify-n8n-templates/)
+- **Related One-Time Pro Kits on Gumroad:** [ShopSpy Shopify Inspector Pro ($19 Lifetime)](https://nutty230.gumroad.com/l/shopspy-shopify-pro) · [E-Commerce Profit & CRO Kit ($19)](https://nutty230.gumroad.com/l/ecommerce-profit-cro-kit) · [All kits at nutty230.gumroad.com](https://nutty230.gumroad.com/)
+- **Verify Builder Identity:** [GitHub `kentsmallt`](https://github.com/kentsmallt) · [X `@0xnut6`](https://x.com/0xnut6) (Ex-Acer mobile firmware R&D engineer)
